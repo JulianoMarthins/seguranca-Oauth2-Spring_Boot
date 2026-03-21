@@ -29,14 +29,16 @@ public class ProductController {
 		List<ProductDTO> list = productService.findAll();
 		return ResponseEntity.ok(list);
 	}
-	
+
+    // Anotação abaixo da acesso aos perfils de administrador de operador para buscar produtos por id.
 	@PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_OPERATOR')")
     @GetMapping(value = "/{id}")
     public ResponseEntity<ProductDTO> findById(@PathVariable Long id) {
         ProductDTO dto = productService.findById(id);
         return ResponseEntity.ok(dto);
     }
-	
+
+    // Anotação abaixo da acesso exclusivo ao administrador a inserir novos produtos no banco de dados
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     @PostMapping
     public ResponseEntity<ProductDTO> insert(@RequestBody ProductDTO dto) {
